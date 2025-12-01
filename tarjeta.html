@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blend Cafetería — Tarjeta de fidelización</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" aria-label="Inicio">
+        <img class="brand-img" src="assets/logo.svg.jpeg" alt="Blend Cafetería">
+      </a>
+      <nav class="nav">
+        <a class="nav-link" href="index.html">Inicio</a>
+        <a class="nav-link" href="menu.html">Menú</a>
+        <a class="nav-link" href="carrito.html">Carrito</a>
+        <a class="nav-link" href="tarjeta.html">Tarjeta</a>
+        <button id="btnLoginHeader" class="btn btn-outline">Iniciar sesión</button>
+        <button id="btnLogoutHeader" class="btn btn-ghost hidden">Salir</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <h1 class="section-title">Tarjeta de fidelización</h1>
+    <p class="muted">
+      Inicia sesión para ver tus sellos acumulados y cafés gratuitos disponibles.
+    </p>
+
+    <section class="loyalty-section">
+      <div class="loyalty-card" id="loyaltyCard" aria-label="Tarjeta de fidelización">
+        <div class="loyalty-card-inner">
+          <div class="loyalty-card-header">
+            <div class="loyalty-coffee"></div>
+            <div class="loyalty-logo">
+              <span class="loyalty-logo-title">Blend Coffee</span>
+              <span class="loyalty-logo-sub">Loyalty Card</span>
+            </div>
+          </div>
+
+          <div class="loyalty-card-back">
+            <div class="loyalty-name">
+              <span class="loyalty-name-label">Nombre</span>
+              <span class="loyalty-name-value" data-loyalty-name>Cliente Blend</span>
+            </div>
+
+            <div class="loyalty-grid" aria-hidden="true"></div>
+
+            <div class="loyalty-info">
+              <span>Sellos: <strong data-stamps>0 / 10</strong></span>
+              <span>Cafés gratis: <strong data-free>0</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app2.js"></script>
+</body>
+</html>

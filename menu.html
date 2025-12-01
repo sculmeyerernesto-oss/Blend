@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blend Cafetería — Menú</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <meta name="description" content="Nuestros clásicos, especiales, panini y postres. Precios en Bs.">
+  </head>
+<body>
+  <!-- Encabezado reutilizable -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" aria-label="Inicio">
+        <img class="brand-img" src="assets/logo.svg.jpeg" alt="Blend Cafetería">
+      </a>
+      <nav class="nav">
+        <a class="nav-link" href="index.html">Inicio</a>
+        <a class="nav-link active" href="menu.html">Menú</a>
+        <a class="nav-link cart-link" href="carrito.html" aria-label="Carrito">
+          <svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4h-2l-1 2v2h2l3.6 7.59-1.35 2.45A1 1 0 0 0 9.1 20h10.4a1 1 0 0 0 .9-1.45L18.42 14H9.24l-.95-2h9.51a1 1 0 0 0 .95-.68l2-6A1 1 0 0 0 19.8 4H7zM10 22a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm8 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
+          <span id="cartBadge" class="badge">0</span>
+        </a>
+        <a class="nav-link" href="comentarios.html">Comentarios</a>
+        <a class="nav-link" href="contacto.html">Contacto</a>
+        <button id="btnLoginHeader" class="btn btn-outline">Iniciar sesión</button>
+        <button id="btnLogoutHeader" class="btn btn-ghost hidden">Salir</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido: menu de productos por categorias -->
+  <main class="container section-menu">
+    <h1 class="section-title">Menú</h1>
+    <p class="muted">Nuestros clásicos y especialidades — precios en Bs</p>
+
+    <h2 class="sub-title">Espresso Bar</h2>
+    <div class="menu-grid" id="espressoGrid"></div>
+
+    <h2 class="sub-title">Infusiones</h2>
+    <div class="menu-grid" id="infusionesGrid"></div>
+
+    <h2 class="sub-title">Bebidas frías</h2>
+    <div class="menu-grid" id="friasGrid"></div>
+
+    <h2 class="sub-title">Frappes</h2>
+    <div class="menu-grid" id="frappesGrid"></div>
+
+    <h2 class="sub-title">Lattes</h2>
+    <div class="menu-grid" id="lattesGrid"></div>
+
+    <h2 class="sub-title">Panini</h2>
+    <div class="menu-grid" id="paniniGrid"></div>
+
+    <h2 class="sub-title">Postres</h2>
+    <div class="menu-grid" id="postresGrid"></div>
+        <h2 class="sub-title">Postres</h2>
+    <div class="menu-grid" id="postresGrid"></div>
+    
+    </div>
+    </section>
+  </main>
+
+
+    
+  </main>
+
+  <!-- Pie de pagina -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="assets/logo.svg.jpeg" alt="Blend" class="footer-logo">
+      <div>© <span id="year"></span> Blend Cafetería</div>
+    </div>
+  </footer>
+
+  <script src="js/app2.js"></script>
+</body>
+</html>
+
+

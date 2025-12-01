@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blend Cafetería — Comentarios</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Encabezado reutilizable -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" aria-label="Inicio">
+        <img class="brand-img" src="assets/logo.svg.jpeg" alt="Blend Cafetería">
+      </a>
+      <nav class="nav">
+        <a class="nav-link" href="index.html">Inicio</a>
+        <a class="nav-link" href="menu.html">Menú</a>
+        <a class="nav-link cart-link" href="carrito.html" aria-label="Carrito">
+          <svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4h-2l-1 2v2h2l3.6 7.59-1.35 2.45A1 1 0 0 0 9.1 20h10.4a1 1 0 0 0 .9-1.45L18.42 14H9.24l-.95-2h9.51a1 1 0 0 0 .95-.68l2-6A1 1 0 0 0 19.8 4H7zM10 22a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm8 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
+          <span id="cartBadge" class="badge">0</span>
+        </a>
+        <a class="nav-link active" href="comentarios.html">Comentarios</a>
+        <a class="nav-link" href="contacto.html">Contacto</a>
+        <button id="btnLoginHeader" class="btn btn-outline">Iniciar sesión</button>
+        <button id="btnLogoutHeader" class="btn btn-ghost hidden">Salir</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido: comentarios de clientes -->
+  <main class="container section-comments">
+    <h1>Comentarios</h1>
+    <form id="commentForm" class="comment-form" autocomplete="off">
+      <input id="commentName" type="text" placeholder="Tu nombre (obligatorio)" autocomplete="name" autocapitalize="words" required />
+      <textarea id="commentText" rows="3" placeholder="Escribe tu comentario..." required autocomplete="off"></textarea>
+      <button class="btn btn-primary" type="submit">Publicar comentario</button>
+    </form>
+    <ul id="commentsList" class="comments-list"></ul>
+  </main>
+
+  <!-- Pie de pagina -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Blend Cafetería</div>
+    </div>
+  </footer>
+
+  <script src="js/app2.js"></script>
+</body>
+</html>
+
+
+

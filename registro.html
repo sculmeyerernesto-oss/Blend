@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blend Cafetería — Registro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Encabezado -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" aria-label="Inicio">
+        <img class="brand-img" src="assets/logo.svg.jpeg" alt="Blend Cafetería">
+      </a>
+      <nav class="nav">
+        <a class="nav-link" href="index.html">Inicio</a>
+        <a class="nav-link" href="menu.html">Menú</a>
+        <a class="nav-link cart-link" href="carrito.html" aria-label="Carrito">
+          <svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M7 4h-2l-1 2v2h2l3.6 7.59-1.35 2.45A1 1 0 0 0 9.1 20h10.4a1 1 0 0 0 .9-1.45L18.42 14H9.24l-.95-2h9.51a1 1 0 0 0 .95-.68l2-6A1 1 0 0 0 19.8 4H7zM10 22a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm8 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+          </svg>
+          <span id="cartBadge" class="badge">0</span>
+        </a>
+        <a class="nav-link" href="comentarios.html">Comentarios</a>
+        <a class="nav-link" href="contacto.html">Contacto</a>
+        <button id="btnLoginHeader" class="btn btn-outline">Iniciar sesión</button>
+        <button id="btnLogoutHeader" class="btn btn-ghost hidden">Salir</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Formulario de registro -->
+  <main class="container form-page">
+    <section class="form-card">
+      <h2>Crear cuenta</h2>
+      <form id="registerForm" novalidate>
+        <input
+          id="username"
+          type="text"
+          placeholder="Nombre completo"
+          autocomplete="name"
+          required
+        >
+        <input
+          id="registerEmail"
+          type="email"
+          placeholder="Correo electrónico"
+          autocomplete="email"
+          required
+        >
+        <input
+          id="registerPassword"
+          type="password"
+          placeholder="Contraseña (mínimo 4 caracteres)"
+          autocomplete="new-password"
+          required
+        >
+        <button class="btn btn-primary" type="submit">
+          Registrar
+        </button>
+        <p id="registerMessage" class="muted"></p>
+      </form>
+
+      <p>¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Blend Cafetería</div>
+    </div>
+  </footer>
+
+  <script src="js/app2.js"></script>
+</body>
+</html>
+

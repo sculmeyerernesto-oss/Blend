@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blend Cafetería — Pago</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Encabezado reutilizable -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" aria-label="Inicio">
+        <img class="brand-img" src="assets/logo.svg.jpeg" alt="Blend Cafetería">
+      </a>
+      <nav class="nav">
+        <a class="nav-link" href="index.html">Inicio</a>
+        <a class="nav-link" href="menu.html">Menú</a>
+        <a class="nav-link cart-link" href="carrito.html" aria-label="Carrito">
+          <svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4h-2l-1 2v2h2l3.6 7.59-1.35 2.45A1 1 0 0 0 9.1 20h10.4a1 1 0 0 0 .9-1.45L18.42 14H9.24l-.95-2h9.51a1 1 0 0 0 .95-.68l2-6A1 1 0 0 0 19.8 4H7zM10 22a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm8 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
+          <span id="cartBadge" class="badge">0</span>
+        </a>
+        <a class="nav-link" href="comentarios.html">Comentarios</a>
+        <a class="nav-link" href="contacto.html">Contacto</a>
+        <button id="btnLoginHeader" class="btn btn-outline">Iniciar sesión</button>
+        <button id="btnLogoutHeader" class="btn btn-ghost hidden">Salir</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido: pagina de pago -->
+  <main class="container section-payment">
+    <h1>Pago</h1>
+    <div class="payment-grid">
+      <div class="payment-summary">
+        <h3>Resumen</h3>
+        <div id="payItems" class="muted">Cargando...</div>
+        <div style="margin-top:12px">Total: <strong id="payTotal">Bs 0</strong></div>
+      </div>
+
+      <div class="payment-form">
+        <h3>Forma de pago</h3>
+        <div class="pay-methods" role="radiogroup" aria-label="Formas de pago">
+          <label><input type="radio" name="payMethod" value="efectivo" checked> Efectivo</label>
+          <label><input type="radio" name="payMethod" value="qr"> QR</label>
+          <label><input type="radio" name="payMethod" value="tarjeta"> Tarjeta</label>
+        </div>
+
+        <!-- Efectivo -->
+        <section id="payCash" class="pay-section active" aria-labelledby="payCashTitle">
+          <h3 id="payCashTitle">Efectivo</h3>
+          <p class="muted">Paga al recoger en caja. Tendremos tu pedido listo.</p>
+          <button id="btnCash" class="btn btn-primary" type="button">Confirmar pedido</button>
+          <div id="cashMsg" class="muted" style="margin-top:10px"></div>
+        </section>
+
+        <!-- QR -->
+        <section id="payQR" class="pay-section" aria-labelledby="payQRTitle">
+          <h3 id="payQRTitle">Pago con QR</h3>
+          <p class="muted">Escanea el código y confirma el pago.</p>
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=Blend%20Cafe%20QR%20Pago" alt="QR de pago" width="200" height="200" style="border:1px solid var(--border);border-radius:12px">
+          <div style="margin-top:10px">
+            <button id="btnQR" class="btn btn-primary" type="button">He pagado</button>
+          </div>
+          <div id="qrMsg" class="muted" style="margin-top:10px"></div>
+        </section>
+
+        <!-- Tarjeta -->
+        <section id="payCard" class="pay-section" aria-labelledby="payCardTitle">
+          <h3 id="payCardTitle">Tarjeta</h3>
+          <form id="paymentForm">
+            <label>Número de tarjeta
+              <input id="cardNumber" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" required>
+            </label>
+            <label>Vencimiento
+              <input id="expiry" type="month" required>
+            </label>
+            <label>CVV
+              <input id="cvv" maxlength="4" inputmode="numeric" required>
+            </label>
+            <div id="paymentMessage" class="muted" style="margin:10px 0"></div>
+            <button class="btn btn-primary" type="submit">Pagar ahora</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  
+  <section class="loyalty-section">
+  <div class="loyalty-card" id="loyaltyCard" aria-label="Tarjeta de fidelización">
+    <div class="loyalty-card-inner">
+      <!-- “Frente” visual de la tarjeta -->
+      <div class="loyalty-card-header">
+        <div class="loyalty-coffee"></div>
+        <div class="loyalty-logo">
+          <span class="loyalty-logo-text">BLEND</span>
+          <span class="loyalty-logo-sub">LOYALTY CARD</span>
+        </div>
+      </div>
+
+      <!-- “Reverso” estilo punch card -->
+      <div class="loyalty-card-back">
+        <div class="loyalty-name">
+          <span class="loyalty-name-label">Nombre</span>
+          <span class="loyalty-name-value" data-loyalty-name>Cliente Blend</span>
+        </div>
+
+        <div class="loyalty-grid" aria-hidden="true"></div>
+
+        <div class="loyalty-info">
+          <span>Sellos: <strong data-stamps>0 / 10</strong></span>
+          <span>Cafés gratis: <strong data-free>0</strong></span>
+        </div>
+
+        <p class="loyalty-small">
+          Cada pedido suma 1 sello. Completa la tarjeta y tu próximo café va por cuenta de Blend.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+  <!-- Pie de pagina -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Blend Cafetería</div>
+    </div>
+  </footer>
+
+  <script src="js/app2.js"></script>
+</body>
+</html>
+
+
+
