@@ -4,7 +4,6 @@ import mongoose from "mongoose";
 const orderSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
-
     items: [
       {
         id: { type: String, required: true },
@@ -13,15 +12,12 @@ const orderSchema = new mongoose.Schema(
         qty: { type: Number, required: true, min: 1 },
       },
     ],
-
     total: { type: Number, required: true, min: 0 },
-
     paymentMethod: {
       type: String,
-      enum: ["efectivo", "qr", "tarjeta"],
-      required: true,
+      enum: ["efectivo", "qr", "tarjeta", "otro"],
+      default: "efectivo",
     },
-
     status: {
       type: String,
       enum: ["pendiente", "pagado", "cancelado"],

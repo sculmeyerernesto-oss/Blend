@@ -1,131 +1,207 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Blend Cafetería — Inicio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <title>Blend | Cafetería de especialidad</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
   <link rel="stylesheet" href="css/styles.css">
-  <meta name="description" content="Café de origen, tostado equilibrado y servicio amable. Ven por tu café diario o quédate un rato.">
 </head>
 <body>
-  <!-- Encabezado fijo: barra superior con logo, navegación y carrito -->
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="index.html" aria-label="Blend Cafetería">
-        <img src="assets/logo.svg.jpeg" alt="Blend Cafetería" class="brand-img">
+  <!-- Header principal -->
+  <header class="main-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.svg.jpeg" alt="Blend" class="logo-img">
+        <div class="brand-text">
+          <span class="brand-title">Blend Cafetería</span>
+          <span class="brand-subtitle">Café de especialidad</span>
+        </div>
       </a>
-      <nav class="nav">
-        <a class="nav-link active" href="index.html">Inicio</a>
-        <a class="nav-link" href="menu.html">Menú</a>
-        <a class="nav-link cart-link" href="carrito.html" aria-label="Carrito">
-          <svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4h-2l-1 2v2h2l3.6 7.59-1.35 2.45A1 1 0 0 0 9.1 20h10.4a1 1 0 0 0 .9-1.45L18.42 14H9.24l-.95-2h9.51a1 1 0  0 0 .95-.68l2-6A1 1 0 0 0 19.8 4H7zM10 22a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm8 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
-          <span id="cartBadge" class="badge">0</span>
+
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link active">Inicio</a>
+        <a href="menu.html" class="nav-link">Menú</a>
+        <a href="tarjeta.html" class="nav-link">Tarjeta Blend</a>
+        <a href="comentarios.html" class="nav-link">Comentarios</a>
+        <a href="contacto.html" class="nav-link">Contacto</a>
+        <a href="carrito.html" class="nav-link cart-link">
+          Carrito
+          <span id="cartBadge" class="cart-badge">0</span>
         </a>
-        <a class="nav-link" href="comentarios.html">Comentarios</a>
-        <a class="nav-link" href="contacto.html">Contacto</a>
         <button id="btnLoginHeader" class="btn btn-outline">Iniciar sesión</button>
         <button id="btnLogoutHeader" class="btn btn-ghost hidden">Salir</button>
       </nav>
-
     </div>
   </header>
 
-  <!-- Contenido principal de la página -->
+  <!-- Hero principal -->
   <main>
-    <!-- Hero principal con imagen de fondo y CTA -->
-    <section class="hero hero--cover">
-      <div class="hero-cover">
-        <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"></div>
-        <div class="container hero-content">
-          <h1 class="hero-title">Café de origen. Preparado con calma.</h1>
-          <p class="hero-sub">Selección de granos, tostado equilibrado y servicio amable. Ven por tu café diario o quédate un rato.</p>
-          <div class="hero-ctas">
-            <a href="menu.html" class="btn btn-primary">Ver menú</a>
-            
-            <a href="contacto.html" class="btn btn-ghost">Contacto</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Lo más consumido (movido arriba) -->
-    <section class="container section-cards">
-      <h2 class="section-title">Lo más consumido</h2>
-      <div class="carousel" id="consumidoCarousel">
-        <button class="car-btn car-prev" aria-label="Anterior">&#10094;</button>
-        <div class="car-track" id="consumidoTrack"></div>
-        <button class="car-btn car-next" aria-label="Siguiente">&#10095;</button>
-        <div class="car-dots" id="consumidoDots"></div>
-      </div>
-    </section>
-
-    <!-- Sobre nosotros: quiénes somos -->
-    <section class="container section-about section-curved" id="sobre-nosotros">
-      <div class="about-grid">
-        <div class="about-photos">
-          <img class="about-photo main" src="https://plus.unsplash.com/premium_photo-1675435644687-562e8042b9db?q=80&w=749&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cafe de origen">
-          <img class="about-photo side" src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=900&auto=format&fit=crop" alt="Tostado artesanal">
-          <div class="about-badge">Desde 2025</div>
-        </div>
-        <div class="about-text">
-          <h2 class="section-title">Sobre nosotros</h2>
-          <p>
-            En Blend celebramos el cafe bien hecho: seleccionamos granos de origen,
-            tostamos de forma equilibrada y preparamos cada bebida con calma.
-            Nuestro espacio esta pensado para que disfrutes, trabajes o te reunas con amigos.
+    <section class="hero section fade-in">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1 class="hero-title">Café de especialidad, experiencia completa</h1>
+          <p class="hero-subtitle">
+            Un espacio para disfrutar de café bien preparado, postres y bebidas frías,
+            con una atención pensada para que quieras volver.
           </p>
-          <ul class="about-highlights">
-            <li>Granos de origen seleccionado</li>
-            <li>Tostado equilibrado</li>
-            <li>Panaderia diaria</li>
-          </ul>
-          <div class="about-stats">
-            <div class="stat"><span class="num">+50</span><span class="label">Bebidas</span></div>
-            <div class="stat"><span class="num">+300</span><span class="label">Clientes</span></div>
-            <div class="stat"><span class="num">15-21h</span><span class="label">Todos los dias</span></div>
+
+          <div class="hero-actions">
+            <a href="menu.html" class="btn btn-primary">Ver menú</a>
+            <a href="tarjeta.html" class="btn btn-outline">Conocer la Tarjeta Blend</a>
           </div>
-          <div class="hero-ctas">
-            <a href="menu.html" class="btn btn-primary">Ver menu</a>
-            <a href="#ubicacion" class="btn btn-ghost">Como llegar</a>
+
+          <!-- Dirección GPS / ubicación -->
+          <div class="hero-location">
+            <span class="hero-location-label">
+              📍 Av. General Galindo esquina Av. Uyuni · Cochabamba, Bolivia
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-main-image parallax">
+            <!-- Puedes cambiar esta imagen por una foto real de tu cafetería -->
+            <img src="https://images.unsplash.com/photo-1517705008128-361805f42e86?q=80&w=1200&auto=format&fit=crop"
+                 alt="Café de especialidad">
+          </div>
+          <div class="hero-tagline">
+            Tu café de confianza en Cochabamba
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Ubicación con Google Maps embed -->
-    <section class="container section-map section-curved" id="ubicacion">
-      <h2 class="section-title">Ubicacion</h2>
-      <div class="map-embed" style="position:relative;overflow:hidden;border-radius:12px;">
-        <iframe
-          title="Mapa de ubicacion de Blend"
-          width="100%"
-          height="380"
-          style="border:0;"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=avenue%20Gral%20galindo%20entre%20av%20zenon%20salinas%20y%20av%20uyuni,%20Cochabamba-Bolivia&output=embed">
-        </iframe>
+    <!-- Sección: experiencia Blend -->
+    <section class="section section-alt fade-in" data-animate>
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">La experiencia Blend</h2>
+          <p class="section-subtitle">
+            Diseñamos cada detalle para que la visita sea clara, cómoda y fácil de entender:
+            desde el menú hasta el pago y tu tarjeta de fidelización.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="feature-card">
+            <h3>Menú claro</h3>
+            <p>
+              Clasificamos el menú por categorías (espresso bar, bebidas frías, infusiones,
+              frappes, lattes, otros) para que encuentres rápidamente lo que buscas.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Pedidos simples</h3>
+            <p>
+              Arma tu pedido desde el menú, agrégalo al carrito y completa el pago en pocos pasos.
+              Todo queda registrado para el panel interno.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Tarjeta de fidelización</h3>
+            <p>
+              Cada pedido realizado con tu cuenta suma un sello digital en tu Tarjeta Blend.
+              Cuando completas la tarjeta, obtienes un café de cortesía.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
+    <!-- Carrusel de productos más consumidos -->
+    <section class="section fade-in" data-animate>
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">Lo que más se consume</h2>
+          <p class="section-subtitle">
+            Una vista rápida de los productos más pedidos para ayudarte a decidir.
+          </p>
+        </div>
+
+        <div id="consumidoCarousel" class="carousel" data-home-carousel>
+          <button class="car-btn car-prev" type="button">‹</button>
+          <div class="car-window">
+            <div id="consumidoTrack" class="car-track">
+              <!-- app2.js rellena este carrusel -->
+            </div>
+          </div>
+          <button class="car-btn car-next" type="button">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo funciona la tarjeta -->
+    <section class="section section-alt fade-in" data-animate>
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 class="section-title">Cómo funciona la Tarjeta Blend</h2>
+          <p class="section-subtitle">
+            Los sellos se agregan automáticamente cada vez que realizas un pedido con tu cuenta.
+          </p>
+        </div>
+
+        <div class="loyalty-layout">
+          <div class="loyalty-explainer">
+            <ol class="steps-list">
+              <li>Regístrate o inicia sesión.</li>
+              <li>Realiza tu pedido normalmente desde el menú.</li>
+              <li>El sistema registra un sello por cada pedido realizado.</li>
+              <li>Al completar los sellos, obtienes un café de cortesía.</li>
+            </ol>
+          </div>
+
+          <div class="loyalty-preview-card">
+            <h3 class="loyalty-preview-title">Vista previa de la Tarjeta Blend</h3>
+            <div class="loyalty-preview-body">
+              <div class="loyalty-preview-name">Cliente Blend</div>
+              <div class="loyalty-preview-stamps">
+                <span class="pill">Sellos: 0 / 10</span>
+                <span class="pill pill-alt">Cafés de cortesía: 0</span>
+              </div>
+              <div class="loyalty-preview-grid">
+                <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div>
+                <div>6</div><div>7</div><div>8</div><div>9</div><div>FREE</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Pie de página con redes sociales -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>© <span id="year"></span> Blend Cafetería</div>
-      <div class="socials icons-only">
-        <img src="assets/logo.svg.jpeg" alt="Blend Cafetería" class="footer-logo">
-        <a href="https://www.facebook.com/share/1D3epKxNhq/" target="_blank" aria-label="Facebook" class="social-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M13 3h4V7h-4v3h3v4h-3v7h-4v-7H7v-4h2V7a4 4 0 0 1 4-4z"/></svg>
-        </a>
-        <a href="https://www.instagram.com/blend_cafeteria?igsh=NGNtam1yMGE1cHpp" target="_blank" aria-label="Instagram" class="social-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
-        </a>
-        <a href="https://www.tiktok.com/@blend.coffee2?_t=ZM-8zaR1vGPptG&_r=1" target="_blank" aria-label="TikTok" class="social-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 3v10.5A4.5 4.5 0 1 0 13.5 18V7h3V3h-7.5z"/></svg>
-        </a>
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg.jpeg" alt="Blend" class="footer-logo">
+        <div>
+          <div>Blend Cafetería de especialidad</div>
+          <small class="footer-muted">Cochabamba · Bolivia</small>
+        </div>
+      </div>
+
+      <div class="footer-info">
+        <h4>Horario</h4>
+        <p>Lunes a sábado · 15:30 a 22:00</p>
+      </div>
+
+      <div class="footer-info">
+        <h4>Contacto</h4>
+        <p>Teléfono / WhatsApp: +591 77313128</p>
+      </div>
+
+      <div class="footer-copy-right">
+        <span>Café Blend · <span id="year"></span></span>
       </div>
     </div>
   </footer>
@@ -133,4 +209,3 @@
   <script src="js/app2.js"></script>
 </body>
 </html>
-

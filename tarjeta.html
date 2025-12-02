@@ -1,63 +1,126 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Blend Cafetería — Tarjeta de fidelización</title>
+  <meta charset="UTF-8">
+  <title>Tarjeta Blend | Fidelización</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+
   <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="index.html" aria-label="Inicio">
-        <img class="brand-img" src="assets/logo.svg.jpeg" alt="Blend Cafetería">
-      </a>
-      <nav class="nav">
-        <a class="nav-link" href="index.html">Inicio</a>
-        <a class="nav-link" href="menu.html">Menú</a>
-        <a class="nav-link" href="carrito.html">Carrito</a>
-        <a class="nav-link" href="tarjeta.html">Tarjeta</a>
-        <button id="btnLoginHeader" class="btn btn-outline">Iniciar sesión</button>
-        <button id="btnLogoutHeader" class="btn btn-ghost hidden">Salir</button>
+    <div class="topbar-inner">
+      <div class="logo-block">
+        <a href="index.html" class="logo">
+          <img src="assets/logo.svg.jpeg" alt="Blend" class="logo-img">
+          <span class="logo-text">Blend</span>
+        </a>
+      </div>
+
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="menu.html" class="nav-link">Menú</a>
+        <a href="tarjeta.html" class="nav-link active">Tarjeta Blend</a>
+        <a href="contacto.html" class="nav-link">Contacto</a>
       </nav>
+
+      <div class="nav-actions">
+        <button id="btnLoginMenu" class="btn btn-ghost">Iniciar sesión</button>
+        <a href="carrito.html" class="cart-link">
+          Carrito
+          <span id="cartBadge" class="cart-badge">0</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main class="container section">
-    <h1 class="section-title">Tarjeta de fidelización</h1>
-    <p class="muted">
-      Inicia sesión para ver tus sellos acumulados y cafés gratuitos disponibles.
-    </p>
-
-    <section class="loyalty-section">
-      <div class="loyalty-card" id="loyaltyCard" aria-label="Tarjeta de fidelización">
-        <div class="loyalty-card-inner">
-          <div class="loyalty-card-header">
-            <div class="loyalty-coffee"></div>
-            <div class="loyalty-logo">
-              <span class="loyalty-logo-title">Blend Coffee</span>
-              <span class="loyalty-logo-sub">Loyalty Card</span>
-            </div>
-          </div>
-
-          <div class="loyalty-card-back">
-            <div class="loyalty-name">
-              <span class="loyalty-name-label">Nombre</span>
-              <span class="loyalty-name-value" data-loyalty-name>Cliente Blend</span>
-            </div>
-
-            <div class="loyalty-grid" aria-hidden="true"></div>
-
-            <div class="loyalty-info">
-              <span>Sellos: <strong data-stamps>0 / 10</strong></span>
-              <span>Cafés gratis: <strong data-free>0</strong></span>
-            </div>
-          </div>
-        </div>
+  <main class="section">
+    <div class="section-inner loyalty-page fade-in">
+      <div class="section-header">
+        <h1 class="section-title">Tarjeta Blend</h1>
+        <p class="section-subtitle">
+          Aquí puedes ver los sellos acumulados y los cafés de cortesía asociados a tu cuenta.
+        </p>
       </div>
-    </section>
+
+      <section class="loyalty-page-layout">
+        <!-- Tarjeta dinámica (el JS la rellenará) -->
+        <article id="loyaltyCard" class="loyalty-card">
+          <header class="loyalty-card-header">
+            <div class="loyalty-card-label">Cliente</div>
+            <div class="loyalty-card-name" data-loyalty-name>Invitado</div>
+          </header>
+
+          <div class="loyalty-card-info">
+            <div class="loyalty-card-info-block">
+              <span class="loyalty-info-label">Sellos</span>
+              <span class="loyalty-info-value" data-stamps>0 / 10</span>
+            </div>
+            <div class="loyalty-card-info-block">
+              <span class="loyalty-info-label">Cafés de cortesía</span>
+              <span class="loyalty-info-value" data-free>0</span>
+            </div>
+          </div>
+
+          <div class="loyalty-grid">
+            <!-- El JS llenará los diez espacios -->
+          </div>
+
+          <footer class="loyalty-card-footer">
+            <p>
+              Cada pedido confirmado suma un sello. Al completar la tarjeta, podrás canjear un café de cortesía en tu próxima visita.
+            </p>
+          </footer>
+        </article>
+
+        <aside class="loyalty-side">
+          <h2>¿Cómo sumar sellos?</h2>
+          <ul class="steps-list">
+            <li>Inicia sesión con tu cuenta Blend.</li>
+            <li>Realiza tu pedido desde el menú y finaliza el pago.</li>
+            <li>El sistema agrega un sello digital por cada pedido completado.</li>
+            <li>Cuando llegues al sello de cortesía, se reflejará en esta tarjeta.</li>
+          </ul>
+
+          <a href="menu.html" class="btn btn-primary">Ir al menú</a>
+        </aside>
+      </section>
+    </div>
   </main>
 
-  <script src="js/app2.js"></script>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-text">Blend</span>
+        <p class="footer-copy">
+          Cafetería de especialidad en Cochabamba.
+        </p>
+      </div>
+
+      <div class="footer-info">
+        <h4>Horarios</h4>
+        <p>Lunes a sábado<br>3:00 p. m. a 10:00 p. m.</p>
+      </div>
+
+      <div class="footer-info">
+        <h4>Contacto</h4>
+        <p>Teléfono / WhatsApp: +591 77313128</p>
+      </div>
+
+      <div class="footer-copy-right">
+        <span>Café Blend · <span id="year"></span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app2.js?v=6"></script>
 </body>
 </html>
+
